@@ -34,6 +34,7 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Controllers
             }
 
             var author = await _context.Author
+                 .Include(a => a.Books)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (author == null)
             {

@@ -18,5 +18,6 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Data
         public DbSet<Olteanu_Carla_Antonia_Lab2_MPA.Models.Customer> Customer { get; set; } = default!;
         public DbSet<Olteanu_Carla_Antonia_Lab2_MPA.Models.Genre> Genre { get; set; } = default!;
         public DbSet<Olteanu_Carla_Antonia_Lab2_MPA.Models.Author> Author { get; set; } = default!;
+        public DbSet<Olteanu_Carla_Antonia_Lab2_MPA.Models.Order> Order { get; set; } = default!;
     }
 }

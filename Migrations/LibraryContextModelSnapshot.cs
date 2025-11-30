@@ -2,6 +2,7 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Olteanu_Carla_Antonia_Lab2_MPA.Data;
 
@@ -16,14 +17,18 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.0")
+                .HasAnnotation("ProductVersion", "8.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
+
+            MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
             modelBuilder.Entity("Olteanu_Carla_Antonia_Lab2_MPA.Models.Author", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<string>("FirstName")
                         .IsRequired()
@@ -44,7 +49,9 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<int>("AuthorID")
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int?>("AuthorID")
                         .HasColumnType("int");
 
                     b.Property<int?>("GenreID")
@@ -72,6 +79,8 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("CustomerID"));
+
                     b.Property<string>("Adress")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -94,6 +103,8 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("ID"));
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -109,11 +120,16 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("OrderID"));
+
                     b.Property<int?>("BookID")
                         .HasColumnType("int");
 
                     b.Property<int?>("CustomerID")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("datetime(6)");
 
                     b.HasKey("OrderID");
 
@@ -128,9 +144,7 @@ namespace Olteanu_Carla_Antonia_Lab2_MPA.Migrations
                 {
                     b.HasOne("Olteanu_Carla_Antonia_Lab2_MPA.Models.Author", "Author")
                         .WithMany("Books")
-                        .HasForeignKey("AuthorID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("AuthorID");
 
                     b.HasOne("Olteanu_Carla_Antonia_Lab2_MPA.Models.Genre", "Genre")
                         .WithMany()
