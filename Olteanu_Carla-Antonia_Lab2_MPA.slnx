@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../GrpcCustomerService/GrpcCustomerService.csproj" Id="599a8f84-96fe-43a0-9edf-651f46693fca" />
   <Project Path="Olteanu_Carla-Antonia_Lab2_MPA.csproj" />
 </Solution>
